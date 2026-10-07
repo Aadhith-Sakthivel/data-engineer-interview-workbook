@@ -1,0 +1,94 @@
+{
+ "_version": "4.3.1",
+ "q283_create": {
+  "out": "Created topic orders.",
+  "err": []
+ },
+ "q283_describe": {
+  "out": "partition 0 leader 1 replicas 1,2,3 isr 1,2,3\npartition 1 leader 2 replicas 2,3,1 isr 2,3,1\npartition 2 leader 3 replicas 3,1,2 isr 3,1,2",
+  "err": []
+ },
+ "q284_produce": {
+  "out": "",
+  "err": []
+ },
+ "q284_consume": {
+  "out": "Partition:0\tOffset:0\tc42\tplaced\nPartition:0\tOffset:1\tc42\tpaid\nPartition:0\tOffset:2\tc19\tplaced\nPartition:0\tOffset:3\tc42\tshipped\nPartition:2\tOffset:0\tc7\tplaced",
+  "err": []
+ },
+ "q284_offsets": {
+  "out": "orders:0:4\norders:1:0\norders:2:1",
+  "err": []
+ },
+ "q282_headers": {
+  "out": "",
+  "err": []
+ },
+ "q282_read": {
+  "out": "CreateTime:<ts>\tsource:web,v:1\tc42\tcancelled\nc7\t<null>",
+  "err": []
+ },
+ "q284_keyless": {
+  "out": "Created topic clicks.\nrecords: 6",
+  "err": []
+ },
+ "q285_quorum": {
+  "out": "node 1 Leader\nnode 2 Follower\nnode 3 Follower",
+  "err": []
+ },
+ "q287_groups": {
+  "out": "1 2 <- partitions per member\n0 1 1 1 <- partitions per member",
+  "err": []
+ },
+ "q288_commit": {
+  "out": "partition 0 committed 2 log-end 5 lag 3",
+  "err": []
+ },
+ "q291_two_groups": {
+  "out": "g-analytics read 7\ng-fraud read 7",
+  "err": [
+   "[2026-10-03 20:12:20,210] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)",
+   "org.apache.kafka.common.errors.TimeoutException",
+   "[2026-10-03 20:12:30,463] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)",
+   "org.apache.kafka.common.errors.TimeoutException"
+  ]
+ },
+ "q291_replay": {
+  "out": "g-analytics re-read 7",
+  "err": [
+   "[2026-10-03 20:12:42,464] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)",
+   "org.apache.kafka.common.errors.TimeoutException"
+  ]
+ },
+ "q286_setup": {
+  "out": "acks=all: ok",
+  "err": []
+ },
+ "q286_stop": {
+  "out": "orders p0 leader 1 isr 1,2\norders p1 leader 2 isr 2,1\norders p2 leader 1 isr 1,2\npayments p0 leader 2 isr 2",
+  "err": []
+ },
+ "q286_write": {
+  "out": "NotEnoughReplicasException\nacks=1: ok",
+  "err": []
+ },
+ "q286_restart": {
+  "out": "payments p0 leader 2 isr 2,3",
+  "err": []
+ },
+ "q289_compact": {
+  "out": "",
+  "err": []
+ },
+ "q289_read": {
+  "out": "Offset:2\tu1\tsms\nOffset:3\tu3\temail\nOffset:4\tu2\t<null>\nOffset:5\tu4\temail",
+  "err": [
+   "[2026-10-03 20:13:54,694] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)",
+   "org.apache.kafka.common.errors.TimeoutException"
+  ]
+ },
+ "q289_retention": {
+  "out": "logs:0:4\nlogs:0:4",
+  "err": []
+ }
+}

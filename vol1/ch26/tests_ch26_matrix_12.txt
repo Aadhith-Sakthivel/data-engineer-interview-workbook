@@ -1,0 +1,29 @@
+crash before_produce: visible after crash | 0 | 0 | PASS
+crash before_produce: input offset after crash | -1001 | -1001 | PASS
+crash before_produce: records re-read on restart | 3 | 3 | PASS
+crash before_produce: committed outputs total | 3 | 3 | PASS
+crash after_produce: visible after crash | 0 | 0 | PASS
+crash after_produce: input offset after crash | -1001 | -1001 | PASS
+crash after_produce: records re-read on restart | 3 | 3 | PASS
+crash after_produce: committed outputs total | 3 | 3 | PASS
+crash after_txn_commit: visible after crash | 3 | 3 | PASS
+crash after_txn_commit: input offset after crash | 3 | 3 | PASS
+crash after_txn_commit: records re-read on restart | 0 | 0 | PASS
+crash after_txn_commit: committed outputs total | 3 | 3 | PASS
+killed mid-txn: read_committed sees orphan | [] | [] | PASS
+killed mid-txn: read_uncommitted sees orphan | ['orphan'] | ['orphan'] | PASS
+external write survives Kafka abort; retry deduped | 1 | 1 | PASS
+schema add_default: new reader/old data | True | True | PASS
+schema add_default: old reader/new data | True | True | PASS
+schema add_no_default: new reader/old data | False | False | PASS
+schema add_no_default: old reader/new data | True | True | PASS
+schema remove_st: new reader/old data | True | True | PASS
+schema remove_st: old reader/new data | False | False | PASS
+schema rename_alias: new reader/old data | True | True | PASS
+schema rename_alias: old reader/new data | False | False | PASS
+schema rename_no_alias: new reader/old data | False | False | PASS
+schema rename_no_alias: old reader/new data | False | False | PASS
+schema int_to_long: new reader/old data | True | True | PASS
+schema int_to_long: old reader/new data | False | False | PASS
+schema int_to_string: new reader/old data | False | False | PASS
+schema int_to_string: old reader/new data | False | False | PASS

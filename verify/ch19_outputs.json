@@ -1,0 +1,88 @@
+{
+ "q229_a": {
+  "stdout": "rows: 10000 row groups: 4\norder_id: int64\ncountry: string\namount: double\nrg0 order_id  min=1     max=2500    nulls=0\nrg0 country   min=AE    max=SG      nulls=0\nrg0 amount    min=0.25  max=1250.0  nulls=0\nread columns: ['amount'] 10000\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q230_a": {
+  "stdout": "unsorted row groups to read for 2026-03-10: 8 of 8\nsorted   row groups to read for 2026-03-10: 1 of 8\ncountry=IN 1 file\ncountry=SG 1 file\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q234_a": {
+  "stdout": "snapshots: ['append', 'append', 'delete', 'append']\nnow:      [(1, 'PAID'), (2, 'PAID'), (3, 'PAID')]\nat first: [(1, 'NEW'), (2, 'NEW')]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q235_a": {
+  "stdout": "table {\n  1: order_id: optional long\n  2: order_status: optional string\n  3: channel: optional string\n}\n{'order_id': 1, 'order_status': 'NEW', 'channel': None}\n{'order_id': 2, 'order_status': 'PAID', 'channel': None}\n{'order_id': 3, 'order_status': 'NEW', 'channel': 'app'}\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q236_a": {
+  "stdout": "appends: retries 1 | b builds on a: True\nconflicting rewrite rejected: ValidationException\nrows: [(2, 'NEW'), (3, 'NEW')]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "sp231_a": {
+  "stdout": "before: files in table 20, on disk 20\nafter : files in table 1, on disk 21\nrows: 100\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ },
+ "sp232_a": {
+  "stdout": "insert failed with our error: True\n3 log entries; last: 00000000000000000002.json\n0 CREATE TABLE\n1 WRITE\n2 UPDATE\nversion 1: [(1, 'NEW'), (2, 'NEW')]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ },
+ "sp235_b": {
+  "stdout": "rename without column mapping rejected: True\n[Row(order_id=1, order_status='NEW')]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ },
+ "sp237_a": {
+  "stdout": "deletion vectors used: False\ncurrent rows: 1 | version 1 rows: 2\nVACUUM RETAIN 0 HOURS rejected: True\nDeleted 0 files and directories in a total of 1 directories.\nafter default VACUUM, version 1 rows: 2\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ }
+}

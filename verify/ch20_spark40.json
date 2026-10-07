@@ -1,0 +1,34 @@
+{
+ "_version": "Spark 4.0.4",
+ "_ansi": "true",
+ "q239": [
+  [
+   "q239_setup",
+   "OK"
+  ],
+  [
+   "q239_build",
+   "OK"
+  ],
+  [
+   "q239_guard",
+   "new_rows | old_rows\n4 | 4"
+  ],
+  [
+   "q239_swap_pg",
+   "SKIPPED (PostgreSQL-only)"
+  ],
+  [
+   "q239_replace_spark",
+   "OK"
+  ],
+  [
+   "q239_after",
+   "ship_country | revenue\nAE | 150.00\nGB | 2190.00\nIN | 3000.00\nSG | 1180.49"
+  ],
+  [
+   "q239_history",
+   "ship_country | revenue\nAE | 150.00\nGB | 2190.00\nIN | 3045.00\nSG | 1740.49"
+  ]
+ ]
+}

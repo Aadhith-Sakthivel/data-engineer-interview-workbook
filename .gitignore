@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+spark-warehouse/
+metastore_db/
+derby.log
+.DS_Store
+verify/ch16/tests_ch16_matrix.txt

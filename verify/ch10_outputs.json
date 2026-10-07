@@ -1,0 +1,105 @@
+{
+ "q133_a": {
+  "stdout": "2200.0 180.5\n3 0\nTypeError:\n  load_batch() takes 1 positional argument but 2 were given\nNone [1.0, 2.0, 3.0]\n[1.0, 2.0, 3.0]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "3.11.15",
+   "3.12": "3.12.3",
+   "3.13": "3.13.13"
+  }
+ },
+ "q134_a": {
+  "stdout": "args=(1, 2) kwargs={'status': 'NEW'}\nSELECT * FROM orders\nSELECT id, status FROM orders WHERE status = 'NEW'\nSELECT id FROM orders WHERE id > 10\nTypeError: load() got an unexpected keyword argument 'wher'\n",
+  "allowed_diff": "Python 3.13 appends \"Did you mean 'where'?\" to the unexpected-keyword TypeError; 3.11 and 3.12 do not. Documented in the text.",
+  "other_outputs": {
+   "3.13/seed1": "args=(1, 2) kwargs={'status': 'NEW'}\nSELECT * FROM orders\nSELECT id, status FROM orders WHERE status = 'NEW'\nSELECT id FROM orders WHERE id > 10\nTypeError: load() got an unexpected keyword argument 'wher'. Did you mean 'where'?\n",
+   "3.13/seed2": "args=(1, 2) kwargs={'status': 'NEW'}\nSELECT * FROM orders\nSELECT id, status FROM orders WHERE status = 'NEW'\nSELECT id FROM orders WHERE id > 10\nTypeError: load() got an unexpected keyword argument 'wher'. Did you mean 'where'?\n"
+  },
+  "versions": {
+   "3.11": "3.11.15",
+   "3.12": "3.12.3",
+   "3.13": "3.13.13"
+  }
+ },
+ "q135_a": {
+  "stdout": "['a']\n['a', 'b']\n(['a', 'b'],)\n['a'] ['b']\n['x', 'y'] ['x', 'y']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "3.11.15",
+   "3.12": "3.12.3",
+   "3.13": "3.13.13"
+  }
+ },
+ "q136_a": {
+  "stdout": "{'id': '5001', 'status': 'DELIVERED'}\nValueError: zip() argument 2 is shorter than argument 1\nline 3: expected 2 fields, got 1\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "3.11.15",
+   "3.12": "3.12.3",
+   "3.13": "3.13.13"
+  }
+ },
+ "q137_a": {
+  "stdout": "map\n[2400.0, 180.5, 75.0]\n[]\n[2400.0, 180.5, 75.0] 2655.5\n2400.0\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "3.11.15",
+   "3.12": "3.12.3",
+   "3.13": "3.13.13"
+  }
+ },
+ "q138_a": {
+  "stdout": "  checking 1\n  checking 2\nFalse\nTrue\nTrue\nFalse\nFalse\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "3.11.15",
+   "3.12": "3.12.3",
+   "3.13": "3.13.13"
+  }
+ },
+ "q139_a": {
+  "stdout": "5001\n[5005, 5001, 5003, 5006, 5002]\nGB [5005]\nIN [5001, 5003, 5006]\nSG [5002]\n['IN', 'SG', 'IN', 'GB']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "3.11.15",
+   "3.12": "3.12.3",
+   "3.13": "3.13.13"
+  }
+ },
+ "q140_a": {
+  "stdout": "True False\n[False, False, False]\n[True, True, False]\n3\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "3.11.15",
+   "3.12": "3.12.3",
+   "3.13": "3.13.13"
+  }
+ },
+ "q141_a": {
+  "stdout": "SHIPPED NEW\n2 normalize_status\nUpper-case and trim a status code.\nNone wrapper\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "3.11.15",
+   "3.12": "3.12.3",
+   "3.13": "3.13.13"
+  }
+ },
+ "q142_a": {
+  "stdout": "1 SHIPPED 95.0\n4 NEW 20.0\nreject (2, [\"status='LOST' not allowed\"])\nreject (3, ['status is required', 'total is required'])\n' shipped '\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "3.11.15",
+   "3.12": "3.12.3",
+   "3.13": "3.13.13"
+  }
+ }
+}

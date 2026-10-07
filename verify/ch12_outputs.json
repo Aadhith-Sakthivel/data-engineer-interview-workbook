@@ -1,0 +1,134 @@
+{
+ "q153_a": {
+  "stdout": "True 3\nb'order_id,note\\r\\n5001,\"left \"\"at\"\" door, gate 2'\n['\\ufefforder_id']\n['order_id']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q154_a": {
+  "stdout": "['id', 'status', 'note', 'status']\n2 {'id': '1', 'status': 'SHIPPED', 'note': ''}\n3 {'id': '2', 'status': None, 'note': None}\n4 {'id': '3', 'status': 'y', 'note': 'x', '_extra': ['EXTRA']}\nFalse\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q155_a": {
+  "stdout": "[{\"id\": 1, \"total\": 10.5}, {\"id\": 2, \"total\": null}]\n{\"id\": 1, \"total\": 10.5}\n{\"id\": 2, \"total\": null}\nTrue\nTrue\nJSONDecodeError: Extra data\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q156_a": {
+  "stdout": "{'a': 2}\n[{'id': 1, 'amount': 5}]\n(2, 'ValueError', \"duplicate keys ['amount']\")\n(3, 'ValueError', 'not a JSON object')\n(4, 'JSONDecodeError', \"Expecting ',' delimiter\")\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q160_a": {
+  "stdout": "100000\n4.5x smaller\nEOFError: truncated file detected\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q161_a": {
+  "stdout": "{\"rows\": 10, \"good\": 8, \"quarantined\": 2}\n3 bad amount\n5 wrong field count\nRuntimeError:\n  too many bad rows: {'rows': 3, 'good': 1, 'quarantined': 2}\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "sp157_a": {
+  "stdout": "[('zip', 'int'), ('amount', 'string'), ('day', 'date')]\n[(7,), (560,)]\n[('id', 'bigint'), ('v', 'string')]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ },
+ "sp158_a": {
+  "stdout": "(1, 5, None)\n(2, None, '{\"id\": 2, \"v\": \"five\"}')\n(None, None, '{\"id\": 3')\nFAILFAST raised Py4JJavaError\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ },
+ "sp158_b": {
+  "stdout": "[('id', 'int'), ('status', 'string'), ('country', 'string')]\n(1, 'NEW', None)\n(2, 'NEW', 'IN')\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ },
+ "sp159_a": {
+  "stdout": "order_id int\nzip string\ntotal decimal(10,2)\norder_date date\npromo string\n5001\n'007'\nDecimal('2400.00')\ndatetime.date(2026, 3, 1)\nNone\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ },
+ "sp160_b": {
+  "stdout": "big.csv 200000 7\nbig.csv.gz 200000 1\nsnappy\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ },
+ "sp162_a": {
+  "stdout": "50 2 4\n10000\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ },
+ "sp163_a": {
+  "stdout": "['zip=007', 'zip=560', 'zip=__HIVE_DEFAULT_PARTITION__']\n[('id', 'int'), ('zip', 'int')]\n[(1, 7), (2, 560)]\n[('id', 'int'), ('zip', 'string')]\n[(1, '007'), (2, '560')]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ },
+ "sp164_a": {
+  "stdout": "csv int double 7\njson string double '007'\nparquet string decimal(10,2) '007'\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "spark3.5": "see runners",
+   "spark4.0": "see runners"
+  }
+ }
+}

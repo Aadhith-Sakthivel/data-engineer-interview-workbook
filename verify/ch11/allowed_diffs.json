@@ -1,0 +1,6 @@
+{
+ "q149_b": {
+  "reason": "itertools.batched exists from Python 3.12; on 3.11 the block prints 'False False' only. The manuscript prints the 3.12/3.13 output and says so.",
+  "print": "3.12"
+ }
+}

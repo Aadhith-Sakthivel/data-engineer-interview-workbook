@@ -1,0 +1,102 @@
+{
+ "q182_a": {
+  "stdout": "CPUs: 2\nCPU-bound, threads >1.3x faster: False\nCPU-bound, processes >1.5x faster: True\nI/O-bound, threads >4x faster: True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q183_a": {
+  "stdout": "expected 2, got 1\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q184_a": {
+  "stdout": "[0, 1, 4, 9, 16, 25]\ncannot pickle a lambda: PicklingError\nsending 1M ints costs 4.9 MB of pickled data per call\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q185_a": {
+  "stdout": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\nawaiting overlapped (<0.5 s): True\nblocking call serialized (>=1 s): True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q186_a": {
+  "stdout": "10000\n10000\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q187_a": {
+  "stdout": "20 [0, 10, 20, 30, 40]\nqueue never above 3: True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q188_a": {
+  "stdout": "a done\na cleanup\nb cleanup\nc cancelled\nc cleanup\ncaught: b failed\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q188_b": {
+  "stdout": "first failure: task 0 failed\nsome cancelled: True\nstarted fewer than 10: True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q189_a": {
+  "stdout": "in_flight<=10: peak=10, any 429s: True\nin_flight<=3: peak=3, any 429s: False\nall 20 succeeded at limit 3: True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q190_a": {
+  "stdout": "40 0.59 5.31\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ }
+}

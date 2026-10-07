@@ -1,0 +1,635 @@
+{
+ "_version": "PostgreSQL 16.13 (Ubuntu 16.13-0ubuntu0.24.04.1)",
+ "q93": [
+  [
+   "q93_clean",
+   "line_no | order_id | status | order_total | reject_reason\n1 | 5010 | CANCELLED | 45.00 | NULL\n2 | 5011 | SHIPPED | 610.00 | NULL\n3 | NULL | PLACED | 99.00 | BAD_ID\n4 | 5012 | DELIVERED | NULL | BAD_TOTAL\n5 | 5013 | RETURNED | 20.00 | BAD_STATUS\n6 | 5012 | DELIVERED | 150.00 | NULL\n(6 rows)"
+  ],
+  [
+   "q93_cast",
+   "ERROR: ERROR:  invalid input syntax for type numeric: \"N/A\""
+  ],
+  [
+   "q93_trycast",
+   "SKIPPED (Spark-only)"
+  ]
+ ],
+ "q94": [
+  [
+   "q94_exact",
+   "order_id | updated_ts | status | copies\n5011 | 2026-04-06 13:20:00 | PLACED | 2\n(1 row)"
+  ],
+  [
+   "q94_conflict",
+   "order_id | updated_ts | versions\n5012 | 2026-04-09 12:00:00 | 2\n(1 row)"
+  ],
+  [
+   "q94_distinct_all",
+   "all_rows | distinct_all | distinct_business\n18 | 18 | 17\n(1 row)"
+  ]
+ ],
+ "q95": [
+  [
+   "q95_latest",
+   "order_id | feed_id | status | updated_ts\n5009 | 8 | PLACED | 2026-04-04 09:00:00\n5011 | 14 | SHIPPED | 2026-04-08 09:00:00\n5012 | 16 | DELIVERED | 2026-04-09 12:00:00\n(3 rows)"
+  ],
+  [
+   "q95_nonull_filter",
+   "order_id | feed_id | status | updated_ts\n5009 | 11 | CANCELLED | NULL\n(1 row)"
+  ],
+  [
+   "q95_nullslast",
+   "order_id | feed_id | status | updated_ts\n5009 | 8 | PLACED | 2026-04-04 09:00:00\n(1 row)"
+  ],
+  [
+   "q95_all_keys",
+   "keys\n11\n(1 row)"
+  ]
+ ],
+ "q96": [
+  [
+   "q96_window",
+   "feed_id | order_id | updated_ts\n3 | 5010 | 2026-04-01 00:00:00\n4 | 5003 | 2026-04-01 08:00:00\n6 | 5010 | 2026-04-02 07:55:00\n7 | 5007 | 2026-04-03 10:00:00\n8 | 5009 | 2026-04-04 09:00:00\n9 | 5013 | 2026-04-04 11:00:00\n10 | 5008 | 2026-04-05 12:00:00\n12 | 5011 | 2026-04-06 13:20:00\n13 | 5011 | 2026-04-06 13:20:00\n14 | 5011 | 2026-04-08 09:00:00\n15 | 5012 | 2026-04-09 12:00:00\n16 | 5012 | 2026-04-09 12:00:00\n17 | 5014 | 2026-04-09 20:00:00\n(13 rows)"
+  ],
+  [
+   "q96_excluded",
+   "feed_id | order_id | updated_ts\n1 | 5013 | 2026-03-31 17:00:00\n2 | 5009 | 2026-03-31 18:30:00\n5 | 5002 | 2026-03-31 23:58:00\n11 | 5009 | NULL\n18 | 5001 | 2026-04-10 00:00:00\n(5 rows)"
+  ],
+  [
+   "q96_closed_both",
+   "n\n13\n(1 row)"
+  ]
+ ],
+ "q97": [
+  [
+   "q97_lookback",
+   "feed_id | order_id | updated_ts | in_target\n1 | 5013 | 2026-03-31 17:00:00 | LOADED\n2 | 5009 | 2026-03-31 18:30:00 | LOADED\n5 | 5002 | 2026-03-31 23:58:00 | NEW\n(3 rows)"
+  ],
+  [
+   "q97_landed",
+   "n\n15\n(1 row)"
+  ]
+ ],
+ "q98_naive": [
+  [
+   "q98_check",
+   "hist_rows | distinct_ids\n5 | 5\n(1 row)"
+  ],
+  [
+   "q98_naive",
+   "INSERT 0 16"
+  ],
+  [
+   "q98_check",
+   "hist_rows | distinct_ids\n21 | 18\n(1 row)"
+  ]
+ ],
+ "q98_idem": [
+  [
+   "q98_idem",
+   "INSERT 0 13"
+  ],
+  [
+   "q98_check",
+   "hist_rows | distinct_ids\n18 | 18\n(1 row)"
+  ],
+  [
+   "q98_idem",
+   "INSERT 0 0"
+  ],
+  [
+   "q98_check",
+   "hist_rows | distinct_ids\n18 | 18\n(1 row)"
+  ]
+ ],
+ "q99": [
+  [
+   "q99_drop",
+   "DROP TABLE"
+  ],
+  [
+   "q99_batch",
+   "SELECT 9"
+  ],
+  [
+   "q99_show",
+   "order_id | status | order_total | change_type\n5003 | SHIPPED | 75.00 | UPDATE\n5007 | SHIPPED | 430.00 | UPDATE\n5008 | DELIVERED | 999.99 | UPDATE\n5009 | PLACED | 260.00 | UNCHANGED\n5010 | CANCELLED | 45.00 | INSERT\n5011 | SHIPPED | 610.00 | INSERT\n5012 | DELIVERED | 150.00 | INSERT\n5013 | PLACED | 50.00 | DELETE\n5014 | PLACED | 88.00 | INSERT\n(9 rows)"
+  ],
+  [
+   "q99_hash",
+   "order_id | by_hash\n5003 | DIFF\n5007 | DIFF\n5008 | DIFF\n5009 | SAME\n(4 rows)"
+  ],
+  [
+   "q99_hash_values",
+   "order_id | h\n5001 | ab89e1bac2525a4578e51e9984b21911\n5002 | e75555549991db04047d13aa9fc2f9fa\n5003 | 140a5657ca9e36842e9f3dff8bc2af3b\n5004 | da7ca9e73716f66f48bed98f1e87abe6\n5005 | 78d2b25908bacd2d6e838c902cd6269c\n5006 | 8ccd6c938b1fbf6833487e9861e2f081\n5007 | affa5d62c93a1aa115c68c9840e02132\n5008 | ec2754c5f0cfccb5a62c84dbde114adc\n5009 | c1e761b168104c2b2b7cd58f7c8616c0\n5013 | d04386c44abb00cd01b02743e8807e45\n(10 rows)"
+  ],
+  [
+   "q99_ws_null",
+   "x | y | z\nA|B | A|B | COLLIDE\n(1 row)"
+  ],
+  [
+   "q99_neq",
+   "n\n1\n(1 row)"
+  ],
+  [
+   "q99_isdist",
+   "n\n2\n(1 row)"
+  ]
+ ],
+ "q100_raw": [
+  [
+   "q100_raw",
+   "MERGE 13"
+  ],
+  [
+   "q100_dupcheck",
+   "order_id | copies\n5010 | 2\n5011 | 3\n5012 | 2\n(3 rows)"
+  ]
+ ],
+ "q100": [
+  [
+   "q99_drop",
+   "DROP TABLE"
+  ],
+  [
+   "q99_batch",
+   "SELECT 9"
+  ],
+  [
+   "q100_merge",
+   "MERGE 7"
+  ],
+  [
+   "q100_show",
+   "order_id | status | updated_ts\n5003 | SHIPPED | 2026-04-01 08:00:00\n5007 | SHIPPED | 2026-04-03 10:00:00\n5008 | DELIVERED | 2026-04-05 12:00:00\n5010 | CANCELLED | 2026-04-02 07:55:00\n5011 | SHIPPED | 2026-04-08 09:00:00\n5012 | DELIVERED | 2026-04-09 12:00:00\n5014 | PLACED | 2026-04-09 20:00:00\n(7 rows)"
+  ],
+  [
+   "q100_count",
+   "n\n14\n(1 row)"
+  ],
+  [
+   "q100_dupcheck",
+   "order_id | copies\n(0 rows)"
+  ],
+  [
+   "q100_merge",
+   "MERGE 0"
+  ],
+  [
+   "q100_count",
+   "n\n14\n(1 row)"
+  ],
+  [
+   "q100_show",
+   "order_id | status | updated_ts\n5003 | SHIPPED | 2026-04-01 08:00:00\n5007 | SHIPPED | 2026-04-03 10:00:00\n5008 | DELIVERED | 2026-04-05 12:00:00\n5010 | CANCELLED | 2026-04-02 07:55:00\n5011 | SHIPPED | 2026-04-08 09:00:00\n5012 | DELIVERED | 2026-04-09 12:00:00\n5014 | PLACED | 2026-04-09 20:00:00\n(7 rows)"
+  ]
+ ],
+ "q100_dialect": [
+  [
+   "q99_drop",
+   "DROP TABLE"
+  ],
+  [
+   "q99_batch",
+   "SELECT 9"
+  ],
+  [
+   "q100_dupmatch",
+   "ERROR: ERROR:  MERGE command cannot affect row a second time"
+  ],
+  [
+   "q100_parquet_mk",
+   "SKIPPED (Spark-only)"
+  ],
+  [
+   "q100_parquet_merge",
+   "SKIPPED (Spark-only)"
+  ],
+  [
+   "q100_qualified_set",
+   "ERROR: ERROR:  column \"t\" of relation \"dw_orders\" does not exist"
+  ],
+  [
+   "q100_donothing",
+   "MERGE 0"
+  ],
+  [
+   "q100_star",
+   "ERROR: ERROR:  syntax error at or near \"*\""
+  ],
+  [
+   "q100_bysource",
+   "ERROR: ERROR:  syntax error at or near \"BY\""
+  ],
+  [
+   "q100_upd_from",
+   "UPDATE 0"
+  ],
+  [
+   "q100_upd_subq",
+   "UPDATE 0"
+  ],
+  [
+   "q100_del_subq",
+   "DELETE 0"
+  ],
+  [
+   "q100_count",
+   "n\n10\n(1 row)"
+  ]
+ ],
+ "q101": [
+  [
+   "q101_scd1",
+   "MERGE 2"
+  ],
+  [
+   "q101_show",
+   "customer_sk | customer_id | email\n7 | 105 | sofia.ruiz@example.com\n8 | 105 | sofia.ruiz@example.com\n(2 rows)"
+  ],
+  [
+   "q101_all",
+   "n | new_email\n11 | 2\n(1 row)"
+  ],
+  [
+   "q101_scd1",
+   "MERGE 0"
+  ],
+  [
+   "q101_all",
+   "n | new_email\n11 | 2\n(1 row)"
+  ]
+ ],
+ "q102": [
+  [
+   "q102_close",
+   "MERGE 2"
+  ],
+  [
+   "q102_open",
+   "INSERT 0 3"
+  ],
+  [
+   "q102_show",
+   "sk | id | tier | valid_from | valid_to\n3 | 102 | SILVER | 2024-03-02 11:00:00 | 2026-04-02 00:00:00\n5 | 104 | BRONZE | 2025-02-11 12:00:00 | 2025-11-20 08:00:00\n6 | 104 | NULL | 2025-11-20 08:00:00 | 2026-04-02 00:00:00\n12 | 102 | GOLD | 2026-04-02 00:00:00 | 9999-12-31 00:00:00\n13 | 104 | BRONZE | 2026-04-02 00:00:00 | 9999-12-31 00:00:00\n14 | 109 | SILVER | 2026-04-02 00:00:00 | 9999-12-31 00:00:00\n(6 rows)"
+  ],
+  [
+   "q102_check",
+   "versions | current_rows | customers\n14 | 8 | 8\n(1 row)"
+  ],
+  [
+   "q102_overlap",
+   "overlaps\n0\n(1 row)"
+  ],
+  [
+   "q102_close",
+   "MERGE 0"
+  ],
+  [
+   "q102_open",
+   "INSERT 0 0"
+  ],
+  [
+   "q102_check",
+   "versions | current_rows | customers\n14 | 8 | 8\n(1 row)"
+  ]
+ ],
+ "q102_reversed": [
+  [
+   "q102_open",
+   "INSERT 0 1"
+  ],
+  [
+   "q102_close",
+   "MERGE 2"
+  ],
+  [
+   "q102_check",
+   "versions | current_rows | customers\n12 | 6 | 8\n(1 row)"
+  ],
+  [
+   "q102_open",
+   "INSERT 0 2"
+  ],
+  [
+   "q102_check",
+   "versions | current_rows | customers\n14 | 8 | 8\n(1 row)"
+  ],
+  [
+   "q102_overlap",
+   "overlaps\n0\n(1 row)"
+  ]
+ ],
+ "q102_crash": [
+  [
+   "q102_close",
+   "MERGE 2"
+  ],
+  [
+   "q102_check",
+   "versions | current_rows | customers\n11 | 5 | 7\n(1 row)"
+  ],
+  [
+   "q102_close",
+   "MERGE 0"
+  ],
+  [
+   "q102_open",
+   "INSERT 0 3"
+  ],
+  [
+   "q102_check",
+   "versions | current_rows | customers\n14 | 8 | 8\n(1 row)"
+  ]
+ ],
+ "q103": [
+  [
+   "q102_close",
+   "MERGE 2"
+  ],
+  [
+   "q102_open",
+   "INSERT 0 3"
+  ],
+  [
+   "q103_lookup",
+   "order_id | cust | order_ts | sk | tier\n5002 | 102 | 2026-03-03 14:40:00 | 3 | SILVER\n5003 | 104 | 2026-03-05 11:05:00 | 6 | NULL\n5008 | 102 | 2026-03-25 21:45:00 | 3 | SILVER\n5010 | 104 | 2026-04-02 07:55:00 | 13 | BRONZE\n(4 rows)"
+  ],
+  [
+   "q103_current",
+   "order_id | customer_sk | loyalty_tier\n5002 | 12 | GOLD\n5003 | 13 | BRONZE\n5008 | 12 | GOLD\n5010 | 13 | BRONZE\n(4 rows)"
+  ],
+  [
+   "q103_nodate",
+   "n\n24\n(1 row)"
+  ],
+  [
+   "q103_all",
+   "n | orders | unknown\n12 | 12 | 0\n(1 row)"
+  ]
+ ],
+ "q104": [
+  [
+   "q104_lookup5014",
+   "order_id | customer_sk\n5014 | -1\n(1 row)"
+  ],
+  [
+   "q104_infer",
+   "INSERT 0 1"
+  ],
+  [
+   "q104_show",
+   "sk | email | tier | inferred\n12 | NULL | NULL | Y\n(1 row)"
+  ],
+  [
+   "q104_lookup5014",
+   "order_id | customer_sk\n5014 | 12\n(1 row)"
+  ],
+  [
+   "q104_infer",
+   "INSERT 0 0"
+  ],
+  [
+   "q104_arrive",
+   "MERGE 1"
+  ],
+  [
+   "q104_show",
+   "sk | email | tier | inferred\n12 | m.haddad@example.com | BRONZE | N\n(1 row)"
+  ],
+  [
+   "q104_arrive",
+   "MERGE 0"
+  ],
+  [
+   "q104_show",
+   "sk | email | tier | inferred\n12 | m.haddad@example.com | BRONZE | N\n(1 row)"
+  ],
+  [
+   "q104_show_from",
+   "valid_from | valid_to\n1900-01-01 00:00:00 | 9999-12-31 00:00:00\n(1 row)"
+  ]
+ ],
+ "q105": [
+  [
+   "q105_portable",
+   "MERGE 1"
+  ],
+  [
+   "q105_show",
+   "order_id | status | deleted_ts\n5013 | PLACED | 2026-04-10 00:00:00\n(1 row)"
+  ],
+  [
+   "q105_portable",
+   "MERGE 0"
+  ],
+  [
+   "q105_countdel",
+   "deleted\n1\n(1 row)"
+  ]
+ ],
+ "q105_delta": [
+  [
+   "q105_delta",
+   "SKIPPED (Spark-only)"
+  ],
+  [
+   "q105_show",
+   "order_id | status | deleted_ts\n(0 rows)"
+  ],
+  [
+   "q105_countdel",
+   "deleted\n0\n(1 row)"
+  ]
+ ],
+ "q105_pgupdate": [
+  [
+   "q105_pgupdate",
+   "UPDATE 1"
+  ],
+  [
+   "q105_show",
+   "order_id | status | deleted_ts\n5013 | PLACED | 2026-04-10 00:00:00\n(1 row)"
+  ],
+  [
+   "q105_countdel",
+   "deleted\n1\n(1 row)"
+  ]
+ ],
+ "q105_empty": [
+  [
+   "q105_empty",
+   "MERGE 10"
+  ],
+  [
+   "q105_countdel",
+   "deleted\n10\n(1 row)"
+  ]
+ ],
+ "q106": [
+  [
+   "q99_drop",
+   "DROP TABLE"
+  ],
+  [
+   "q99_batch",
+   "SELECT 9"
+  ],
+  [
+   "q106_types",
+   "change_type | n\nDELETE | 1\nINSERT | 4\nUNCHANGED | 1\nUPDATE | 3\n(4 rows)"
+  ],
+  [
+   "q100_merge",
+   "MERGE 7"
+  ],
+  [
+   "q106_recon",
+   "extracted | batch_keys | inserts | tgt_rows | missing\n13 | 9 | 4 | 14 | 0\n(1 row)"
+  ]
+ ],
+ "q106_before": [
+  [
+   "q99_drop",
+   "DROP TABLE"
+  ],
+  [
+   "q99_batch",
+   "SELECT 9"
+  ],
+  [
+   "q106_recon",
+   "extracted | batch_keys | inserts | tgt_rows | missing\n13 | 9 | 4 | 10 | 7\n(1 row)"
+  ]
+ ],
+ "q107": [
+  [
+   "q99_drop",
+   "DROP TABLE"
+  ],
+  [
+   "q99_batch",
+   "SELECT 9"
+  ],
+  [
+   "q100_merge",
+   "MERGE 7"
+  ],
+  [
+   "q107_fp",
+   "n | total | active\n14 | 7263.49 | 14\n(1 row)"
+  ],
+  [
+   "q99_drop",
+   "DROP TABLE"
+  ],
+  [
+   "q99_batch",
+   "SELECT 9"
+  ],
+  [
+   "q100_merge",
+   "MERGE 0"
+  ],
+  [
+   "q107_audit",
+   "INSERT 0 1"
+  ],
+  [
+   "q107_fp",
+   "n | total | active\n14 | 7263.49 | 14\n(1 row)"
+  ],
+  [
+   "q107_audit",
+   "INSERT 0 0"
+  ],
+  [
+   "q107_show",
+   "table_name | loaded_through\nshop.orders | 2026-03-15 00:00:00\nshop.orders | 2026-04-01 00:00:00\nshop.orders | 2026-04-10 00:00:00\n(3 rows)"
+  ],
+  [
+   "q106_types",
+   "change_type | n\nDELETE | 1\nUNCHANGED | 8\n(2 rows)"
+  ]
+ ],
+ "q107_pgtxn": [
+  [
+   "q107_pgtxn",
+   "BEGIN\nINSERT 0 1\nROLLBACK"
+  ],
+  [
+   "q107_show",
+   "table_name | loaded_through\nshop.orders | 2026-03-15 00:00:00\nshop.orders | 2026-04-01 00:00:00\n(2 rows)"
+  ]
+ ],
+ "q108": [
+  [
+   "q108_drop",
+   "DROP TABLE"
+  ],
+  [
+   "q108_batch",
+   "SELECT 10"
+  ],
+  [
+   "q108_batchshow",
+   "order_id | op | updated_ts\n5002 | U | 2026-03-31 23:58:00\n5003 | U | 2026-04-01 08:00:00\n5007 | U | 2026-04-03 10:00:00\n5008 | U | 2026-04-05 12:00:00\n5009 | U | 2026-04-04 09:00:00\n5010 | U | 2026-04-02 07:55:00\n5011 | U | 2026-04-08 09:00:00\n5012 | U | 2026-04-09 12:00:00\n5013 | D | 2026-04-04 11:00:00\n5014 | U | 2026-04-09 20:00:00\n(10 rows)"
+  ],
+  [
+   "q108_merge",
+   "MERGE 9"
+  ],
+  [
+   "q107_audit",
+   "INSERT 0 1"
+  ],
+  [
+   "q108_show",
+   "order_id | status | updated_ts | deleted_ts\n5002 | SHIPPED | 2026-03-31 23:58:00 | NULL\n5003 | SHIPPED | 2026-04-01 08:00:00 | NULL\n5007 | SHIPPED | 2026-04-03 10:00:00 | NULL\n5008 | DELIVERED | 2026-04-05 12:00:00 | NULL\n5010 | CANCELLED | 2026-04-02 07:55:00 | NULL\n5011 | SHIPPED | 2026-04-08 09:00:00 | NULL\n5012 | DELIVERED | 2026-04-09 12:00:00 | NULL\n5013 | PLACED | 2026-03-31 17:00:00 | 2026-04-04 11:00:00\n5014 | PLACED | 2026-04-09 20:00:00 | NULL\n(9 rows)"
+  ],
+  [
+   "q108_all",
+   "order_id | customer_id | status | order_total | updated_ts | deleted_ts\n5001 | 101 | DELIVERED | 2400.00 | 2026-03-10 09:00:00 | NULL\n5002 | 102 | SHIPPED | 180.50 | 2026-03-31 23:58:00 | NULL\n5003 | 104 | SHIPPED | 75.00 | 2026-04-01 08:00:00 | NULL\n5004 | 103 | CANCELLED | 560.00 | 2026-03-09 08:00:00 | NULL\n5005 | 105 | DELIVERED | 1320.00 | 2026-03-18 10:00:00 | NULL\n5006 | 101 | PLACED | 95.00 | 2026-03-15 16:30:00 | NULL\n5007 | 106 | SHIPPED | 430.00 | 2026-04-03 10:00:00 | NULL\n5008 | 102 | DELIVERED | 999.99 | 2026-04-05 12:00:00 | NULL\n5009 | 108 | PLACED | 260.00 | 2026-03-31 18:30:00 | NULL\n5010 | 104 | CANCELLED | 45.00 | 2026-04-02 07:55:00 | NULL\n5011 | 105 | SHIPPED | 610.00 | 2026-04-08 09:00:00 | NULL\n5012 | 106 | DELIVERED | 150.00 | 2026-04-09 12:00:00 | NULL\n5013 | 101 | PLACED | 50.00 | 2026-03-31 17:00:00 | 2026-04-04 11:00:00\n5014 | 110 | PLACED | 88.00 | 2026-04-09 20:00:00 | NULL\n(14 rows)"
+  ],
+  [
+   "q107_show",
+   "table_name | loaded_through\nshop.orders | 2026-03-15 00:00:00\nshop.orders | 2026-04-01 00:00:00\nshop.orders | 2026-04-10 00:00:00\n(3 rows)"
+  ],
+  [
+   "q108_drop",
+   "DROP TABLE"
+  ],
+  [
+   "q108_batch",
+   "SELECT 2"
+  ],
+  [
+   "q108_merge",
+   "MERGE 0"
+  ],
+  [
+   "q107_audit",
+   "INSERT 0 0"
+  ],
+  [
+   "q108_all",
+   "order_id | customer_id | status | order_total | updated_ts | deleted_ts\n5001 | 101 | DELIVERED | 2400.00 | 2026-03-10 09:00:00 | NULL\n5002 | 102 | SHIPPED | 180.50 | 2026-03-31 23:58:00 | NULL\n5003 | 104 | SHIPPED | 75.00 | 2026-04-01 08:00:00 | NULL\n5004 | 103 | CANCELLED | 560.00 | 2026-03-09 08:00:00 | NULL\n5005 | 105 | DELIVERED | 1320.00 | 2026-03-18 10:00:00 | NULL\n5006 | 101 | PLACED | 95.00 | 2026-03-15 16:30:00 | NULL\n5007 | 106 | SHIPPED | 430.00 | 2026-04-03 10:00:00 | NULL\n5008 | 102 | DELIVERED | 999.99 | 2026-04-05 12:00:00 | NULL\n5009 | 108 | PLACED | 260.00 | 2026-03-31 18:30:00 | NULL\n5010 | 104 | CANCELLED | 45.00 | 2026-04-02 07:55:00 | NULL\n5011 | 105 | SHIPPED | 610.00 | 2026-04-08 09:00:00 | NULL\n5012 | 106 | DELIVERED | 150.00 | 2026-04-09 12:00:00 | NULL\n5013 | 101 | PLACED | 50.00 | 2026-03-31 17:00:00 | 2026-04-04 11:00:00\n5014 | 110 | PLACED | 88.00 | 2026-04-09 20:00:00 | NULL\n(14 rows)"
+  ],
+  [
+   "q107_show",
+   "table_name | loaded_through\nshop.orders | 2026-03-15 00:00:00\nshop.orders | 2026-04-01 00:00:00\nshop.orders | 2026-04-10 00:00:00\n(3 rows)"
+  ],
+  [
+   "q108_vs_src",
+   "diffs\n1\n(1 row)"
+  ],
+  [
+   "q108_older",
+   "MERGE 0"
+  ],
+  [
+   "q108_show",
+   "order_id | status | updated_ts | deleted_ts\n5002 | SHIPPED | 2026-03-31 23:58:00 | NULL\n5003 | SHIPPED | 2026-04-01 08:00:00 | NULL\n5007 | SHIPPED | 2026-04-03 10:00:00 | NULL\n5008 | DELIVERED | 2026-04-05 12:00:00 | NULL\n5010 | CANCELLED | 2026-04-02 07:55:00 | NULL\n5011 | SHIPPED | 2026-04-08 09:00:00 | NULL\n5012 | DELIVERED | 2026-04-09 12:00:00 | NULL\n5013 | PLACED | 2026-03-31 17:00:00 | 2026-04-04 11:00:00\n5014 | PLACED | 2026-04-09 20:00:00 | NULL\n(9 rows)"
+  ]
+ ]
+}

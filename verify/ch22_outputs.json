@@ -1,0 +1,92 @@
+{
+ "q263_a": {
+  "stdout": "amount present  1/8 failed (12.5%) -> BLOCK\namount >= 0     1/7 failed (14.3%) -> WARN\n1 in 100 missing: 1/100 failed (1.0%) -> PASS\nempty partition:  NO DATA -> BLOCK\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q264_a": {
+  "stdout": "1 ok\n2 ['amount is str']\n3 [\"unknown currency 'USD'\"]\n4 ['missing amount', \"extra fields ['channel'] (allowed)\"]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q267_a": {
+  "stdout": "at 06:01:\n  IN: ok\n  SG: INCOMPLETE (31 < 400 rows)\n  GB: MISSING (SLA breached)\nat 09:00:\n  IN: ok\n  SG: INCOMPLETE (31 < 400 rows)\n  GB: ok (late)\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q268_a": {
+  "stdout": "swapped days, totals match: True\n  03-01: source 30.0, target 40.0\n  03-02: source 70.0, target 60.0\nduplicate, totals: (4, 100.0) vs (5, 140.0)\n  extra keys: {4: 1} | missing keys: {}\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q269_a": {
+  "stdout": "vs last-7-day mean:\n   ['w3Sat (0.52x)', 'w3Sun (0.50x)']\nvs same weekday, two prior weeks:\n   ['w3Fri (0.61x)']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q270_a": {
+  "stdout": "99/100 published, 99 repaired, 1 quarantined (1.0%)\nHOLD, alert owner: 10 rejects\nNO DATA: HOLD, alert owner\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q271_a": {
+  "stdout": "upstream of mart.revenue:\n   clean.orders\n   raw.fx_rates\n   raw.orders\n   src.fx_rates\n   src.orders\ndownstream of src.orders: clean.orders, mart.revenue, raw.orders\nupstream of mart.targets (captured): []\nupstream of mart.targets (actual): ['finance.xlsx']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q273_a": {
+  "stdout": "orders: 6 alert(s) -> 1 page to ingest team\n   notify, no page: analytics team\nfx_rates: 1 alert(s) -> 1 ticket to ingest team\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q274_a": {
+  "stdout": "source  rows 5  revenue  1600.0\nraw     rows 6  revenue  2100.0\nclean   rows 5  revenue  1600.0\nmart    rows 4  revenue  1300.0\nlost between clean and mart: [3] country XX\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ }
+}

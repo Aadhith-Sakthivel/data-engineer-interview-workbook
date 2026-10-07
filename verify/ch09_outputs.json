@@ -1,0 +1,142 @@
+{
+ "q121_a": {
+  "stdout": "5001 DELIVERED 2\nTypeError: 'tuple' object does not support item assignment\n(5003, ['priority', 'gift'])\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q122_a": {
+  "stdout": "3\n['C1', 'C2', 'C3']\n['C3', 'C1', 'C2']\nTypeError: unhashable type: 'dict'\n1\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q123_a": {
+  "stdout": "13.0\nNone\nMISSING\nKeyError: ('P2', '2026-04')\n{1: 'bool'}\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q124_a": {
+  "stdout": "{'status': 'NEW', 'tags': ['priority']}\nTrue True\n{'status': 'NEW', 'tags': []}\n[[1, 0, 0], [1, 0, 0]]\n[[1, 0, 0], [0, 0, 0]]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q125_a": {
+  "stdout": "True\nlist -> unhashable type: 'list'\ndict -> unhashable type: 'dict'\ntuple -> unhashable type: 'list'\nTrue\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q126_a": {
+  "stdout": "[5001, 5002, 5005]\n['CANCELLED', 'DELIVERED', 'SHIPPED']\n180.5\n5005\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q127_a": {
+  "stdout": "5001 IN\n5002 UNKNOWN\n5003 UNKNOWN\n[(5001, 'P1', 2), (5001, 'P2', 1), (5003, 'P3', 0)]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q128_a": {
+  "stdout": "('IN', 2026, '000123')\n('SG', 2026, '004500')\nreject: bad order ref: 'ORD-IN-26-1'\nreject: bad order ref: 'ORD-IN-2026-000123-X'\nreject: bad order ref: 'ORD-IN-2026-000\\u0661\\u0662\\u0663'\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q128_b": {
+  "stdout": "True 123\nNone\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q129_a": {
+  "stdout": "False 4 5\nTrue\n'Asha Menon'\nTrue\nFalse True\n'007' '7'\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q130_a": {
+  "stdout": "[('VIEW', 3), ('LOGIN', 2), (None, 1)]\n0\nC1 ['LOGIN', 'VIEW', 'LOGIN']\nC2 ['VIEW', 'VIEW']\nC3 [None]\nTrue\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q131_a": {
+  "stdout": "True False\nNONE\n[3, 4, 5]\njob1 ['job2', 'job3']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q131_b": {
+  "stdout": "False 100000\nFalse 0\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q132_a": {
+  "stdout": "asha.m@example.com 2 web\nd.okafor@example.com 4 crm\nk.sato@example.com 7 web\n[(5, 'BAD_EMAIL'), (6, 'BAD_EMAIL')]\n[('IN', 1), ('SG', 1), ('UNKNOWN', 1)]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ }
+}

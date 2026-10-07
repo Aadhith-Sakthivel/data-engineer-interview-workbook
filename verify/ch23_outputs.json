@@ -1,0 +1,42 @@
+{
+ "q276_a": {
+  "stdout": "line 3: possible secret -> block the commit\nline 4: possible secret -> block the commit\nconnecting with Secret('****') {'password': Secret('****')}\nas f-string: Secret('****')\nvalue still usable: True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q277_a": {
+  "stdout": "decrypted after rotation: order 5001,2400.00\nfile ciphertext unchanged by rotation: True\nold KEK no longer opens it: InvalidTag\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q278_b": {
+  "stdout": "same person, same token: True\nplain token reversed: ['asha.m@example.com']\nkeyed token reversed: []\n['country', 'customer_id', 'email_token']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q279_a": {
+  "stdout": "raw.customers: holds PII but is 'internal'\ntmp.export: missing owner, classification, retention_days\nraw.customers partition from 2023-01-05 expired: True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ }
+}

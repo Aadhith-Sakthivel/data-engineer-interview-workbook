@@ -1,0 +1,3 @@
+{
+ "q134_a": "Python 3.13 appends \"Did you mean 'where'?\" to the unexpected-keyword TypeError; 3.11 and 3.12 do not. Documented in the text."
+}

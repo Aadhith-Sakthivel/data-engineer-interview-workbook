@@ -1,0 +1,102 @@
+{
+ "q165_a": {
+  "stdout": "12.5 ['try', 'else', 'finally']\nNone ['try', 'except', 'finally']\nTypeError escaped ['try', 'finally']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q166_a": {
+  "stdout": "[5.0, 0.0, 0.0]\n5.0\nValueError: order 2: bad amount 'n/a'\nKeyError: 'qty' (a real bug, not bad data)\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q167_a": {
+  "stdout": "LoadError - config is not valid JSON\ncause: JSONDecodeError\n   Expecting ',' delimiter\nNone KeyError False\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q168_a": {
+  "stdout": "RetryableError retry timeout\nRecordError fail record 7: bad date\nKeyError bug 'qty'\n7 bad date\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q169_a": {
+  "stdout": "failure mid-write | closed: True\n['create stg_orders', 'load stg_orders', 'drop stg_orders']\n['drop stg_b', 'drop stg_a']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q170_a": {
+  "stdout": "INFO etl.load: first\nINFO etl.load: second\nINFO etl.load: second\nINFO etl.load: loaded 1200 rows into dw_orders\nERROR etl.load: ratio failed: division by zero\n1\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q171_a": {
+  "stdout": "{\"level\": \"INFO\", \"run\": \"r-0410\", \"msg\": \"login token=*** ok\"}\n{\"level\": \"WARNING\", \"run\": \"r-0410\", \"msg\": \"bad row: <email>\"}\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q172_a": {
+  "stdout": "200 ok\n400 fail\n401 fail\n404 fail\n409 fail\n429 retry\n503 retry\nTimeoutError retry\nConnectionResetError retry\nPermissionError fail\nValueError fail\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q173_a": {
+  "stdout": "loaded\n[1, 2, 3, 4] [0.5, 1.0, 2.0]\ngave up: down [0.25, 0.5]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q174_a": {
+  "stdout": "WARNING attempt 1 failed: target busy\nINFO run done: read=4 loaded=2 dead=2\nINFO run done: read=4 loaded=2 dead=2\n[1, 3] 3\n2 KeyError\n3 JSONDecodeError\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ }
+}

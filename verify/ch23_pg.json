@@ -1,0 +1,57 @@
+{
+ "_version": "PostgreSQL 16.13 (Ubuntu 16.13-0ubuntu0.24.04.1)",
+ "q275": [
+  [
+   "q275_roles",
+   "DROP ROLE\nDROP ROLE\nCREATE ROLE\nCREATE ROLE\nGRANT\nGRANT\nGRANT"
+  ],
+  [
+   "q275_matrix",
+   "role_name | table_name | can_select | can_insert\nch23_analyst | shop.customers | f | f\nch23_analyst | shop.orders | t | f\nch23_loader | shop.customers | f | f\nch23_loader | shop.orders | f | t\n(4 rows)"
+  ],
+  [
+   "q275_denied",
+   "ERROR: ERROR:  permission denied for table customers"
+  ]
+ ],
+ "q278": [
+  [
+   "q275_roles",
+   "DROP ROLE\nDROP ROLE\nCREATE ROLE\nCREATE ROLE\nGRANT\nGRANT\nGRANT"
+  ],
+  [
+   "q278_view",
+   "CREATE VIEW\nGRANT"
+  ],
+  [
+   "q278_read",
+   "SET\ncustomer_id | email_masked\n101 | ***@example.com\n103 | NULL\n(2 rows)"
+  ],
+  [
+   "q278_rls",
+   "ALTER TABLE\nCREATE POLICY\nCREATE POLICY"
+  ],
+  [
+   "q278_rls_read",
+   "SET\nship_country | orders\nIN | 5\n(1 row)"
+  ],
+  [
+   "q278_loader",
+   "SET\nINSERT 0 1"
+  ],
+  [
+   "q278_loader_nopolicy",
+   "ERROR: ERROR:  new row violates row-level security policy for table \"orders\""
+  ]
+ ],
+ "q279": [
+  [
+   "q279_comment",
+   "COMMENT"
+  ],
+  [
+   "q279_read",
+   "table_comment\nowner=crm-data; contains=email (PII); retention=36 months\n(1 row)"
+  ]
+ ]
+}

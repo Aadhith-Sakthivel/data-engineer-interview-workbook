@@ -1,0 +1,26 @@
+{
+ "_version": "Spark 3.5.9",
+ "_ansi": "false",
+ "q265": [
+  [
+   "q265_rules",
+   "rule | checked | failed\norders.status in domain | 12 | 0\norders.order_total >= 0 | 12 | 0\ncustomers.email not null | 7 | 1\npayments.order_id not null | 9 | 1\npayments.order_id exists | 8 | 0"
+  ]
+ ],
+ "q266": [
+  [
+   "q266_grain",
+   "key_tested | extra_rows\norder_items by order_id | 3\norder_items by (order_id, line_no) | 0\nproduct_prices by (product, valid_from) | 0"
+  ],
+  [
+   "q266_overlap",
+   "product_id | valid_from | valid_to | overlaps_from\nP5 | 2026-01-01 | 2026-04-01 | 2026-03-15"
+  ]
+ ],
+ "q269": [
+  [
+   "q269_drop",
+   "stat_date | ship_country | placed | prev_day | result\n2026-04-02 | IN | 20 | 1840 | FLAG\n2026-04-03 | IN | 1900 | 20 | ok\n2026-04-02 | SG | 590 | 612 | ok\n2026-04-03 | SG | 25 | 590 | FLAG"
+  ]
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "_version": "PostgreSQL 16.13 (Ubuntu 16.13-0ubuntu0.24.04.1)",
+ "q239": [
+  [
+   "q239_setup",
+   "SELECT 4"
+  ],
+  [
+   "q239_build",
+   "SELECT 4"
+  ],
+  [
+   "q239_guard",
+   "new_rows | old_rows\n4 | 4\n(1 row)"
+  ],
+  [
+   "q239_swap_pg",
+   "BEGIN\nALTER TABLE\nALTER TABLE\nCOMMIT"
+  ],
+  [
+   "q239_replace_spark",
+   "SKIPPED (Spark-only)"
+  ],
+  [
+   "q239_after",
+   "ship_country | revenue\nAE | 150.00\nGB | 2190.00\nIN | 3000.00\nSG | 1180.49\n(4 rows)"
+  ],
+  [
+   "q239_history",
+   "SKIPPED (Spark-only)"
+  ]
+ ]
+}

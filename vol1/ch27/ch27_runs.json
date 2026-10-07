@@ -1,0 +1,65 @@
+{
+ "run1": {
+  "q313_worker": {
+   "out": "{\"version\":\"4.3.1\"}\nconnect-configs partitions 1 rf 3 cleanup.policy=compact\nconnect-offsets partitions 25 rf 3 cleanup.policy=compact\nconnect-status partitions 5 rf 3 cleanup.policy=compact",
+   "err": []
+  },
+  "q314_source": {
+   "out": "{\"connector\":\"RUNNING\",\"tasks\":[\"RUNNING\"]}",
+   "err": []
+  },
+  "q314_sink": {
+   "out": "[\"RUNNING\",\"RUNNING\",\"RUNNING\",\"RUNNING\",\"RUNNING\"]\n0 0 1 1 1 <- partitions per sink task",
+   "err": []
+  },
+  "q315_offsets": {
+   "out": "{\"file\":\"/tmp/c27/data/orders.txt\",\"position\":82}\n{\"position\":123}",
+   "err": []
+  },
+  "q315_restart": {
+   "out": "records in topic: 4",
+   "err": []
+  },
+  "q315_reset": {
+   "out": "The offsets for this connector have been altered successfully\nrecords in topic: 8",
+   "err": []
+  },
+  "q316_dlq": {
+   "out": "{amt=5, id=1}\n{amt=7, id=2}\n__connect.errors.offset:1\n__connect.errors.stage:VALUE_CONVERTER\n__connect.errors.exception.class.name: DataException",
+   "err": []
+  },
+  "q316_down": {
+   "out": "{\"connector\":\"RUNNING\",\"task\":\"FAILED\"}\nCaused by: java.nio.file.NoSuchFileException: \n/tmp/c27/data/missing-dir/out.txt\norders-dlq:0:0",
+   "err": []
+  },
+  "q317_smt": {
+   "out": "      2 {amt=2, id=4, source=orders-file, email=***}\n      2 {amt=5, id=1, source=orders-file, email=***}\n      2 {amt=7, id=2, source=orders-file, email=***}\n      2 {amt=9, id=3, source=orders-file, email=***}",
+   "err": []
+  },
+  "q318_validate": {
+   "out": "errors: 3\ntasks.max: Invalid value 0 for configuration tasks.max: Value \nmust be at least 1\ntopics: topics and topics.regex are mutually exclusive options, \nbut both are set.\ntopics.regex: topics and topics.regex are mutually exclusive \noptions, but both are set.",
+   "err": []
+  },
+  "q318_pause": {
+   "out": "PAUSED PAUSED\nRUNNING RUNNING",
+   "err": []
+  },
+  "q319_fail": {
+   "out": "{\"connector\":\"RUNNING\",\"task\":\"FAILED\"}\norg.apache.kafka.connect.errors.ConnectException: Tolerance \nexceeded in error handler\nCaused by: org.apache.kafka.connect.errors.DataException: \nConverting byte[] to Kafka Connect data failed due to \nserialization error: \n1\nConsumer group 'connect-pay-strict' has no active members.\n0",
+   "err": []
+  },
+  "q319_fix": {
+   "out": "{\"connector\":\"RUNNING\",\"task\":\"RUNNING\"}\n{amt=5, id=1}\n{amt=7, id=2}\npayments-dlq:0:2",
+   "err": []
+  },
+  "q320_secrets": {
+   "out": "${file:/tmp/c27/data/secrets.properties:db.password}\n8\n0\n0",
+   "err": []
+  },
+  "q320_lag": {
+   "out": "connect-pay-sink p0 committed 3 end 3 lag 0\nconnect-pay-strict p0 committed 3 end 3 lag 0",
+   "err": []
+  }
+ },
+ "run2_identical": true
+}

@@ -1,0 +1,149 @@
+{
+ "_version": "PostgreSQL 16.13 (Ubuntu 16.13-0ubuntu0.24.04.1)",
+ "q213": [
+  [
+   "q213_fanout",
+   "joined_rows | summed_order_total\n10 | 10735.48\n(1 row)"
+  ],
+  [
+   "q213_right",
+   "orders | order_revenue\n7 | 6015.49\n(1 row)"
+  ],
+  [
+   "q213_graintest",
+   "order_id | line_no | copies\n(0 rows)"
+  ]
+ ],
+ "q214": [
+  [
+   "q214_star",
+   "country_code | category | units | revenue\nGB | COMPUTING | 2 | 1300.00\nGB | DISPLAYS | 2 | 600.00\nIN | ACCESSORIES | 5 | 390.00\nIN | COMPUTING | 2 | 2000.00\nSG | ACCESSORIES | 1 | 55.00\nSG | AUDIO | 1 | 180.50\nSG | COMPUTING | 1 | 1000.00\n(7 rows)"
+  ]
+ ],
+ "q216": [
+  [
+   "q216_newkeys",
+   "product_id | new_product_sk\nP6 | 7\n(1 row)"
+  ]
+ ],
+ "q217": [
+  [
+   "q217_semi",
+   "product_sk | summed_over_days | closing_on_hand | avg_on_hand\n1 | 25 | 7 | 8.33\n2 | 57 | 17 | 19.00\n(2 rows)"
+  ],
+  [
+   "q217_accum",
+   "order_id | stage | days_to_ship\n5001 | DELIVERED | 1\n5002 | SHIPPED | 2\n5005 | DELIVERED | 3\n5006 | PLACED | NULL\n(4 rows)"
+  ]
+ ],
+ "q218": [
+  [
+   "q218_wrong",
+   "product_sk | units_sold\n1 | 12\n2 | 15\n(2 rows)"
+  ],
+  [
+   "q218_drill",
+   "product_id | units_sold | closing_stock\nP1 | 4 | 7\nP2 | 5 | 17\nP3 | 1 | NULL\nP4 | 1 | NULL\nP5 | 1 | NULL\n(5 rows)"
+  ]
+ ],
+ "q219": [
+  [
+   "q219_gaps",
+   "customer_id | customer_sk | valid_to | next_from\n(0 rows)"
+  ],
+  [
+   "q219_current",
+   "customer_id | current_rows\n(0 rows)"
+  ],
+  [
+   "q219_probe",
+   "customer_id | probe_ts | customer_sk | loyalty_tier\n105 | 2026-01-10 09:29:59 | 7 | SILVER\n105 | 2026-01-10 09:30:00 | 8 | GOLD\n109 | 2026-03-01 00:00:00 | NULL | NULL\n(3 rows)"
+  ],
+  [
+   "q219_between",
+   "probe_ts | matches\n2026-01-10 09:29:59 | 1\n2026-01-10 09:30:00 | 2\n(2 rows)"
+  ]
+ ],
+ "q220": [
+  [
+   "q220_orders",
+   "order_id | tier_at_order | tier_now\n5001 | GOLD | GOLD\n5002 | SILVER | GOLD\n5003 | NONE | NONE\n5005 | GOLD | GOLD\n5007 | BRONZE | BRONZE\n5008 | SILVER | GOLD\n5011 | GOLD | GOLD\n(7 rows)"
+  ],
+  [
+   "q220_totals",
+   "basis | tier | revenue\nat order | BRONZE | 240.00\nat order | GOLD | 3975.00\nat order | NONE | 75.00\nat order | SILVER | 1235.50\ncurrent | BRONZE | 240.00\ncurrent | GOLD | 5210.50\ncurrent | NONE | 75.00\n(7 rows)"
+  ]
+ ],
+ "q221": [
+  [
+   "q221_lookup",
+   "order_id | line_no | customer_sk | product_sk\n5013 | 1 | -1 | 3\n5013 | 2 | -1 | -1\n5014 | 1 | 3 | 2\n(3 rows)"
+  ],
+  [
+   "q221_current_wrong",
+   "order_id | customer_sk | loyalty_tier\n5014 | 12 | GOLD\n(1 row)"
+  ]
+ ],
+ "q222": [
+  [
+   "q222_naive",
+   "promo_code | revenue\nFREESHIP | 1320.00\nSPRING_10 | 3399.99\nVIP20 | 1930.00\n(3 rows)"
+  ],
+  [
+   "q222_weighted",
+   "promo_code | allocated_revenue\nFREESHIP | 660.00\nSPRING_10 | 3399.99\nVIP20 | 1270.00\n(3 rows)"
+  ],
+  [
+   "q222_check",
+   "allocated_total | promo_orders_total | bad_weight_orders\n5329.99 | 5329.99 | 0\n(1 row)"
+  ]
+ ],
+ "q223": [
+  [
+   "q223_junk",
+   "order_flags_sk | has_promo | has_discount | is_cancelled\n1 | N | N | N\n2 | N | N | Y\n3 | N | Y | N\n4 | N | Y | Y\n5 | Y | N | N\n6 | Y | N | Y\n7 | Y | Y | N\n8 | Y | Y | Y\n(8 rows)"
+  ],
+  [
+   "q223_observed",
+   "has_promo | has_discount | is_cancelled | orders\nN | N | N | 5\nN | N | Y | 2\nY | Y | N | 5\n(3 rows)"
+  ]
+ ],
+ "q224": [
+  [
+   "q224_extract",
+   "event_id | v | sku | qty | issue\n1 | 1 | P1 | 1 | NULL\n3 | 1 | P2 | 2 | NULL\n4 | 2 | P3 | NULL | missing qty\n(3 rows)"
+  ]
+ ],
+ "q225": [
+  [
+   "q225_ddl",
+   "CREATE TABLE"
+  ],
+  [
+   "q225_ddl2",
+   "CREATE TABLE"
+  ],
+  [
+   "q225_ddl3",
+   "CREATE TABLE"
+  ],
+  [
+   "q225_hash",
+   "customer_id | customer_hk\n101 | 38b3eff8baf56627478ec76a704e9b52\n102 | ec8956637a99787bd197eacd77acce5e\n(2 rows)"
+  ]
+ ],
+ "q226": [
+  [
+   "q226_asof",
+   "month_start | category | revenue\n2026-03-01 | ACCESSORIES | 445.00\n2026-03-01 | AUDIO | 180.50\n2026-03-01 | COMPUTING | 4300.00\n2026-04-01 | DISPLAYS | 600.00\n(4 rows)"
+  ],
+  [
+   "q226_current",
+   "month_start | category | revenue\n2026-03-01 | ACCESSORIES | 445.00\n2026-03-01 | AUDIO | 180.50\n2026-03-01 | COMPUTING | 4000.00\n2026-03-01 | DISPLAYS | 300.00\n2026-04-01 | DISPLAYS | 600.00\n(5 rows)"
+  ],
+  [
+   "q226_recon",
+   "source_lines | fact_lines | unknown_refs\n10 | 10 | 0\n(1 row)"
+  ]
+ ]
+}

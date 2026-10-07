@@ -1,0 +1,74 @@
+{
+ "af254_a": {
+  "stdout": "cron trigger (a point in time):\n  runs 03-27 02:00 UTC, interval 0h\n  runs 03-28 02:00 UTC, interval 0h\n  runs 03-29 01:00 UTC, interval 0h\ncron data interval (the previous day):\n  runs 03-28 02:00 UTC, interval 24h\n  runs 03-29 01:00 UTC, interval 23h\n  runs 03-30 01:00 UTC, interval 24h\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "airflow3.1.8/py3.12": "see runners"
+  }
+ },
+ "af255_a": {
+  "stdout": "run state: success | attempts: 3\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "airflow3.1.8/py3.12": "see runners"
+  }
+ },
+ "af258_a": {
+  "stdout": "producer: CronTriggerTimetable\nconsumer: AssetTriggeredTimetable\noutlets: ['s3://lake/clean/orders']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "airflow3.1.8/py3.12": "see runners"
+  }
+ },
+ "af259_a": {
+  "stdout": "postgres wh.example.com 5432 dw\nlogin: loader | password set: True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "airflow3.1.8/py3.12": "see runners"
+  }
+ },
+ "q253_a": {
+  "stdout": "wave 1: ['extract_customers', 'extract_orders']\nwave 2: ['clean_orders']\nwave 3: ['build_mart']\nwave 4: ['publish']\nCycleError: extract_orders -> clean_orders -> build_mart ->\n  publish -> extract_orders\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q256_a": {
+  "stdout": "blocking poke worker-slot minutes: 1200.0\nreschedule    worker-slot minutes:    4.3\ndeferred      worker-slot minutes:    0.0\nchecks per sensor: 13\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q257_a": {
+  "stdout": "max_active_runs=1: starts at hours [0, 24, 54, 72], peak 1\nmax_active_runs=3: starts at hours [0, 24, 48, 72], peak 2\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q261_a": {
+  "stdout": "ok\nticket: last run failed, data still fresh\nwarn: data 1:40:00 old\nPAGE: data 2:30:00 old (SLO 2:00:00)\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ }
+}

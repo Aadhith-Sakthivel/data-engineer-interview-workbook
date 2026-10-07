@@ -1,0 +1,72 @@
+{
+ "q175_a": {
+  "stdout": "2 1 orders orders\n['late'] ['late']\npayments orders orders\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q176_a": {
+  "stdout": "Order 5001 2026-03-01 2200.0\nFalse True\nReturnOrder\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q177_a": {
+  "stdout": "2026-04-10 00:00:00\nValueError: cannot move back to 2026-03-31\nAttributeError: value is read-only\n2026-04-10 00:00:00\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q178_a": {
+  "stdout": "2\n1\n{'id': '1', 'st': 'NEW'}\n{'id': '2', 'st': 'SHIPPED'}\n{'id': '3', 'st': 'NEW'}\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q179_a": {
+  "stdout": "LoadConfig(table='dw_orders', batch_size=500, columns=['id'])\n[] True\nValueError: True\nTrue\nFrozenInstanceError: RunKey is immutable\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q180_a": {
+  "stdout": "28.8 133.57 10.0\n['INR', 'SGD']\nKeyError: 'EUR'\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q181_a": {
+  "stdout": "LoadResult(loaded=3, rejected=[(2, ['status'])])\n3 4\n1 {'id': 1, 'status': 'PAID'}\n3 {'id': 3, 'status': 'SHIPPED'}\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ }
+}

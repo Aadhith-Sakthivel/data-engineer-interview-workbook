@@ -1,0 +1,206 @@
+{
+ "python3.11": {
+  "_version": "3.11.15 2 2.15.1",
+  "q293_a": {
+   "rc": 0,
+   "out": "queued, not yet sent: 5 | reports: 0\nafter flush: 0 queued | reports: 5\n('c19', 1, 0)\n('c42', 0, 0)\n('c42', 0, 2)\n('c42', 0, 3)\n('c7', 0, 1)",
+   "err": []
+  },
+  "q294_a": {
+   "rc": 0,
+   "out": "acks=all: offset 0\nacks=1: offset 1\nacks=0: offset None",
+   "err": []
+  },
+  "q294_b": {
+   "rc": 0,
+   "out": "acks=all: _MSG_TIMED_OUT\nacks=1: offset 3",
+   "err": []
+  },
+  "q295_a": {
+   "rc": 0,
+   "out": "acks=1 + idempotence: _INVALID_ARG\n  Failed to create producer: `acks` must be set to `all` whe\nsame event sent twice -> offsets [0, 1]",
+   "err": []
+  },
+  "q296_a": {
+   "rc": 0,
+   "out": "delivery report: _MSG_TIMED_OUT\ngave up within 2-6 s: True\nin-flight 10 + idempotence: _INVALID_ARG",
+   "err": []
+  },
+  "q297_a": {
+   "rc": 0,
+   "out": "librdkafka default: [0, 0, 1]\nmurmur2_random:     [0, 2, 0]\nrecords per partition: [(0, 91), (1, 6), (2, 3)]",
+   "err": []
+  },
+  "q298_a": {
+   "rc": 0,
+   "out": "b'{\"v\":1,\"order_id\":5001,\"status\":\"PAID\",\"amount\":\"2400.00\"}'\nDecimal without a rule: TypeError\n2 MB value: MSG_SIZE_TOO_LARGE",
+   "err": []
+  },
+  "q299_a": {
+   "rc": 0,
+   "out": "read: [(0, 'event-0'), (1, 'event-1'), (2, 'event-2')]\nafter 10 s without poll: _MAX_POLL_EXCEEDED",
+   "err": []
+  },
+  "q300_a": {
+   "rc": 0,
+   "out": "at least once processed: e0 e1 e2 e3 e4 e3 e4 e5\nat most once processed:  e3 e4 e5",
+   "err": []
+  },
+  "q301_a": {
+   "rc": 0,
+   "out": "A ['assigned', ('revoked', 3), 'assigned']\nB ['assigned']\npartitions now: [1, 2]",
+   "err": []
+  },
+  "q302_a": {
+   "rc": 0,
+   "out": "processed in order: True\npeak buffer <= CAP - 1 + batch: True\nrecords returned while paused: 0",
+   "err": []
+  },
+  "q303_a": {
+   "rc": 0,
+   "out": "p0: committed 2, end 8, lag 6\np1: committed 0, end 1, lag 1",
+   "err": []
+  },
+  "q304_a": {
+   "rc": 0,
+   "out": "records processed: 14 | duplicates: 2\nsink: o1=SHIPPED o2=SHIPPED o3=SHIPPED o4=SHIPPED\ncommitted offsets total: 12 of 12",
+   "err": []
+  }
+ },
+ "python3.12": {
+  "_version": "3.12.3 2 2.15.1",
+  "q293_a": {
+   "rc": 0,
+   "out": "queued, not yet sent: 5 | reports: 0\nafter flush: 0 queued | reports: 5\n('c19', 1, 0)\n('c42', 0, 0)\n('c42', 0, 2)\n('c42', 0, 3)\n('c7', 0, 1)",
+   "err": []
+  },
+  "q294_a": {
+   "rc": 0,
+   "out": "acks=all: offset 0\nacks=1: offset 1\nacks=0: offset None",
+   "err": []
+  },
+  "q294_b": {
+   "rc": 0,
+   "out": "acks=all: _MSG_TIMED_OUT\nacks=1: offset 3",
+   "err": []
+  },
+  "q295_a": {
+   "rc": 0,
+   "out": "acks=1 + idempotence: _INVALID_ARG\n  Failed to create producer: `acks` must be set to `all` whe\nsame event sent twice -> offsets [0, 1]",
+   "err": []
+  },
+  "q296_a": {
+   "rc": 0,
+   "out": "delivery report: _MSG_TIMED_OUT\ngave up within 2-6 s: True\nin-flight 10 + idempotence: _INVALID_ARG",
+   "err": []
+  },
+  "q297_a": {
+   "rc": 0,
+   "out": "librdkafka default: [0, 0, 1]\nmurmur2_random:     [0, 2, 0]\nrecords per partition: [(0, 91), (1, 6), (2, 3)]",
+   "err": []
+  },
+  "q298_a": {
+   "rc": 0,
+   "out": "b'{\"v\":1,\"order_id\":5001,\"status\":\"PAID\",\"amount\":\"2400.00\"}'\nDecimal without a rule: TypeError\n2 MB value: MSG_SIZE_TOO_LARGE",
+   "err": []
+  },
+  "q299_a": {
+   "rc": 0,
+   "out": "read: [(0, 'event-0'), (1, 'event-1'), (2, 'event-2')]\nafter 10 s without poll: _MAX_POLL_EXCEEDED",
+   "err": []
+  },
+  "q300_a": {
+   "rc": 0,
+   "out": "at least once processed: e0 e1 e2 e3 e4 e3 e4 e5\nat most once processed:  e3 e4 e5",
+   "err": []
+  },
+  "q301_a": {
+   "rc": 0,
+   "out": "A ['assigned', ('revoked', 3), 'assigned']\nB ['assigned']\npartitions now: [1, 2]",
+   "err": []
+  },
+  "q302_a": {
+   "rc": 0,
+   "out": "processed in order: True\npeak buffer <= CAP - 1 + batch: True\nrecords returned while paused: 0",
+   "err": []
+  },
+  "q303_a": {
+   "rc": 0,
+   "out": "p0: committed 2, end 8, lag 6\np1: committed 0, end 1, lag 1",
+   "err": []
+  },
+  "q304_a": {
+   "rc": 0,
+   "out": "records processed: 14 | duplicates: 2\nsink: o1=SHIPPED o2=SHIPPED o3=SHIPPED o4=SHIPPED\ncommitted offsets total: 12 of 12",
+   "err": []
+  }
+ },
+ "python3.13": {
+  "_version": "3.13.13 2 2.15.1",
+  "q293_a": {
+   "rc": 0,
+   "out": "queued, not yet sent: 5 | reports: 0\nafter flush: 0 queued | reports: 5\n('c19', 1, 0)\n('c42', 0, 0)\n('c42', 0, 2)\n('c42', 0, 3)\n('c7', 0, 1)",
+   "err": []
+  },
+  "q294_a": {
+   "rc": 0,
+   "out": "acks=all: offset 0\nacks=1: offset 1\nacks=0: offset None",
+   "err": []
+  },
+  "q294_b": {
+   "rc": 0,
+   "out": "acks=all: _MSG_TIMED_OUT\nacks=1: offset 3",
+   "err": []
+  },
+  "q295_a": {
+   "rc": 0,
+   "out": "acks=1 + idempotence: _INVALID_ARG\n  Failed to create producer: `acks` must be set to `all` whe\nsame event sent twice -> offsets [0, 1]",
+   "err": []
+  },
+  "q296_a": {
+   "rc": 0,
+   "out": "delivery report: _MSG_TIMED_OUT\ngave up within 2-6 s: True\nin-flight 10 + idempotence: _INVALID_ARG",
+   "err": []
+  },
+  "q297_a": {
+   "rc": 0,
+   "out": "librdkafka default: [0, 0, 1]\nmurmur2_random:     [0, 2, 0]\nrecords per partition: [(0, 91), (1, 6), (2, 3)]",
+   "err": []
+  },
+  "q298_a": {
+   "rc": 0,
+   "out": "b'{\"v\":1,\"order_id\":5001,\"status\":\"PAID\",\"amount\":\"2400.00\"}'\nDecimal without a rule: TypeError\n2 MB value: MSG_SIZE_TOO_LARGE",
+   "err": []
+  },
+  "q299_a": {
+   "rc": 0,
+   "out": "read: [(0, 'event-0'), (1, 'event-1'), (2, 'event-2')]\nafter 10 s without poll: _MAX_POLL_EXCEEDED",
+   "err": []
+  },
+  "q300_a": {
+   "rc": 0,
+   "out": "at least once processed: e0 e1 e2 e3 e4 e3 e4 e5\nat most once processed:  e3 e4 e5",
+   "err": []
+  },
+  "q301_a": {
+   "rc": 0,
+   "out": "A ['assigned', ('revoked', 3), 'assigned']\nB ['assigned']\npartitions now: [1, 2]",
+   "err": []
+  },
+  "q302_a": {
+   "rc": 0,
+   "out": "processed in order: True\npeak buffer <= CAP - 1 + batch: True\nrecords returned while paused: 0",
+   "err": []
+  },
+  "q303_a": {
+   "rc": 0,
+   "out": "p0: committed 2, end 8, lag 6\np1: committed 0, end 1, lag 1",
+   "err": []
+  },
+  "q304_a": {
+   "rc": 0,
+   "out": "records processed: 14 | duplicates: 2\nsink: o1=SHIPPED o2=SHIPPED o3=SHIPPED o4=SHIPPED\ncommitted offsets total: 12 of 12",
+   "err": []
+  }
+ }
+}

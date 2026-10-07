@@ -1,0 +1,10 @@
+-- Vol. 1, Chapter 8, Question 113. Evidence query (not printed).
+-- Dialect: Spark SQL only (3.5.9 and 4.0.4).
+EXPLAIN FORMATTED
+SELECT *
+FROM (SELECT order_id, customer_id, status,
+             ROW_NUMBER() OVER (
+               PARTITION BY customer_id
+               ORDER BY order_date DESC, order_id DESC) AS rn
+      FROM shop.order_facts) x
+WHERE customer_id = 42 AND rn = 1;

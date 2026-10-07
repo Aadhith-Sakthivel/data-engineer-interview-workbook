@@ -1,0 +1,131 @@
+{
+ "python3.11": {
+  "_version": "3.11.15 2 2.15.1",
+  "q306_a": {
+   "rc": 0,
+   "out": "['applied', 'applied', 'duplicate', 'stale']\n[('o1', 'SHIPPED', 3)]",
+   "err": []
+  },
+  "q307_a": {
+   "rc": 0,
+   "out": "committed input offset: 4\noutput (read_committed): ['11', '22', '33', '44']",
+   "err": []
+  },
+  "q308_a": {
+   "rc": 0,
+   "out": "old instance: _FENCED | fatal: True\nread_committed:   ['committed', 'from-new']\nread_uncommitted: ['committed', 'aborted', 'zombie', 'from-new']",
+   "err": []
+  },
+  "q309_a": {
+   "rc": 0,
+   "out": "db rows after Kafka abort: 1\ncommitted events: ['pay-2', 'pay-2']",
+   "err": []
+  },
+  "q310_a": {
+   "rc": 0,
+   "out": "new reader/old:  {'id': 1, 'status': 'PAID', 'channel': 'web'}\nno default/old:  ERROR SchemaResolutionError\nold reader/new:  {'id': 2, 'status': 'PAID'}\nalias rename:    {'id': 1, 'state': 'PAID'}\nint -> long:     {'id': 1, 'status': 'PAID'}\nlong -> int:     ERROR SchemaResolutionError",
+   "err": []
+  },
+  "q311_a": {
+   "rc": 0,
+   "out": "add optional  BACKWARD=True  FORWARD=True  FULL\nadd required  BACKWARD=False FORWARD=True\nid int->long  BACKWARD=True  FORWARD=False\ndrop status   BACKWARD=True  FORWARD=False",
+   "err": []
+  },
+  "q312_a": {
+   "rc": 0,
+   "out": "processor: aborted then committed\nsink: failed; new rows: 3 | then read 2, new rows: 1\np1 5 web | p2 7 web | p3 9 app | p4 4 pos",
+   "err": []
+  },
+  "tests_ch26": {
+   "rc": 0,
+   "out": "3.11.15 cases: 29 passed: 29",
+   "err": []
+  }
+ },
+ "python3.12": {
+  "_version": "3.12.3 2 2.15.1",
+  "q306_a": {
+   "rc": 0,
+   "out": "['applied', 'applied', 'duplicate', 'stale']\n[('o1', 'SHIPPED', 3)]",
+   "err": []
+  },
+  "q307_a": {
+   "rc": 0,
+   "out": "committed input offset: 4\noutput (read_committed): ['11', '22', '33', '44']",
+   "err": []
+  },
+  "q308_a": {
+   "rc": 0,
+   "out": "old instance: _FENCED | fatal: True\nread_committed:   ['committed', 'from-new']\nread_uncommitted: ['committed', 'aborted', 'zombie', 'from-new']",
+   "err": []
+  },
+  "q309_a": {
+   "rc": 0,
+   "out": "db rows after Kafka abort: 1\ncommitted events: ['pay-2', 'pay-2']",
+   "err": []
+  },
+  "q310_a": {
+   "rc": 0,
+   "out": "new reader/old:  {'id': 1, 'status': 'PAID', 'channel': 'web'}\nno default/old:  ERROR SchemaResolutionError\nold reader/new:  {'id': 2, 'status': 'PAID'}\nalias rename:    {'id': 1, 'state': 'PAID'}\nint -> long:     {'id': 1, 'status': 'PAID'}\nlong -> int:     ERROR SchemaResolutionError",
+   "err": []
+  },
+  "q311_a": {
+   "rc": 0,
+   "out": "add optional  BACKWARD=True  FORWARD=True  FULL\nadd required  BACKWARD=False FORWARD=True\nid int->long  BACKWARD=True  FORWARD=False\ndrop status   BACKWARD=True  FORWARD=False",
+   "err": []
+  },
+  "q312_a": {
+   "rc": 0,
+   "out": "processor: aborted then committed\nsink: failed; new rows: 3 | then read 2, new rows: 1\np1 5 web | p2 7 web | p3 9 app | p4 4 pos",
+   "err": []
+  },
+  "tests_ch26": {
+   "rc": 0,
+   "out": "3.12.3 cases: 29 passed: 29",
+   "err": []
+  }
+ },
+ "python3.13": {
+  "_version": "3.13.13 2 2.15.1",
+  "q306_a": {
+   "rc": 0,
+   "out": "['applied', 'applied', 'duplicate', 'stale']\n[('o1', 'SHIPPED', 3)]",
+   "err": []
+  },
+  "q307_a": {
+   "rc": 0,
+   "out": "committed input offset: 4\noutput (read_committed): ['11', '22', '33', '44']",
+   "err": []
+  },
+  "q308_a": {
+   "rc": 0,
+   "out": "old instance: _FENCED | fatal: True\nread_committed:   ['committed', 'from-new']\nread_uncommitted: ['committed', 'aborted', 'zombie', 'from-new']",
+   "err": []
+  },
+  "q309_a": {
+   "rc": 0,
+   "out": "db rows after Kafka abort: 1\ncommitted events: ['pay-2', 'pay-2']",
+   "err": []
+  },
+  "q310_a": {
+   "rc": 0,
+   "out": "new reader/old:  {'id': 1, 'status': 'PAID', 'channel': 'web'}\nno default/old:  ERROR SchemaResolutionError\nold reader/new:  {'id': 2, 'status': 'PAID'}\nalias rename:    {'id': 1, 'state': 'PAID'}\nint -> long:     {'id': 1, 'status': 'PAID'}\nlong -> int:     ERROR SchemaResolutionError",
+   "err": []
+  },
+  "q311_a": {
+   "rc": 0,
+   "out": "add optional  BACKWARD=True  FORWARD=True  FULL\nadd required  BACKWARD=False FORWARD=True\nid int->long  BACKWARD=True  FORWARD=False\ndrop status   BACKWARD=True  FORWARD=False",
+   "err": []
+  },
+  "q312_a": {
+   "rc": 0,
+   "out": "processor: aborted then committed\nsink: failed; new rows: 3 | then read 2, new rows: 1\np1 5 web | p2 7 web | p3 9 app | p4 4 pos",
+   "err": []
+  },
+  "tests_ch26": {
+   "rc": 0,
+   "out": "3.13.13 cases: 29 passed: 29",
+   "err": []
+  }
+ }
+}

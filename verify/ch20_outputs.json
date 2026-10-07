@@ -1,0 +1,122 @@
+{
+ "q240_a": {
+  "stdout": "plain append after retry: 4 rows\nattempt 1 loaded\nattempt 2 skipped\nguarded append: 2 rows\nsource rows: 3 | distinct events: 2\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q241_a": {
+  "stdout": ">  overlap 0 min: loaded [1, 2, 4, 5], wm 10:07\n>= overlap 0 min: loaded [1, 2, 4, 5, 6], wm 10:07\n>= overlap 5 min: loaded [1, 2, 3, 4, 5, 6], wm 10:07\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q242_a": {
+  "stdout": "arrival order: {1: 'PAID', 3: 'NEW', 2: 'NEW'}\nby LSN, after snapshot: {1: 'SHIPPED', 3: 'NEW'}\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q243_a": {
+  "stdout": "ValueError: duplicate keys in batch: [1]\n{1: 'GOLD', 2: 'NEW'}\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q244_a": {
+  "stdout": "rows loaded: 2000 2000\nbatched load > 10x faster: True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q245_a": {
+  "stdout": "rows after rerun: 2 | id: 6635e55a714f\nrandom ids equal across reruns: False\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q246_a": {
+  "stdout": "additive sink:   {101: 70, 102: 140}\nidempotent sink: {101: 70, 102: 70}\nemails sent: 4 for 3 messages\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q247_a": {
+  "stdout": "restated 2026-03-01\nduplicate ignored\nadjustment on 2026-03-10\npublished: {'2026-03-01': 105, '2026-03-02': 80}\nadjustments: [('2026-03-10', '2026-03-01', 7)]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q248_a": {
+  "stdout": "after incremental: [1, 2, 3]\nkeys gone from source: [2]\nafter reconciliation: [1, 3]\nsoft-deleted, kept for audit: [2]\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q249_a": {
+  "stdout": "crash before commit | readers see: ('v1', [1, 2, 3])\nreaders see: ('v2', [1, 2])\nleft for cleanup: ['v1']\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q251_a": {
+  "stdout": "counts match (bad load): True\nfingerprint matches, good: True\nfingerprint matches, bad:  False\nvs live source: False | vs extract snapshot: True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ },
+ "q252_a": {
+  "stdout": "job killed after 2026-03-02\n{'2026-03-01': 2, '2026-03-02': 1, '2026-03-03': 1}\nquarantined: [('2026-03-02', 2)]\nrerun equals clean run: True\n",
+  "allowed_diff": null,
+  "other_outputs": {},
+  "versions": {
+   "3.11": "see runners",
+   "3.12": "see runners",
+   "3.13": "see runners"
+  }
+ }
+}
